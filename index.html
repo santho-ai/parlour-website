@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glamora Salon & Beauty Studio | Premium Beauty Experience</title>
+  <meta name="description" content="Glamora Salon — your premier destination for haircuts, facials, makeup, and grooming services. Book your appointment online. Serving Bangalore since 2015." />
+  <meta property="og:title" content="Glamora Salon & Beauty Studio" />
+  <meta property="og:description" content="Premium salon services with expert stylists. Book online today." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/theme1.css" />
+  <link rel="stylesheet" href="css/theme2.css" />
+  <link rel="stylesheet" href="css/theme3.css" />
+  <link rel="stylesheet" href="css/theme4.css" />
+  <link rel="stylesheet" href="css/theme5.css" />
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor-dot"></div>
+<div id="cursor-outline"></div>
+
+<!-- Particle Canvas -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- ===================== OFFER BANNER ===================== -->
+<div class="offer-banner" id="offer-banner">
+  <span>🔥 TODAY ONLY</span>
+  <p>Flat 20% OFF on all services — Use code <strong>GLAMORA20</strong> at booking!</p>
+  <button class="offer-close" aria-label="Close banner">✕</button>
+</div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <a class="nav-logo" href="#home" aria-label="Glamora Salon Home">
+    <img src="logo.png" alt="Glamora Salon Logo" class="nav-logo-img" />
+  </a>
+
+  <ul class="nav-menu" id="nav-menu">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#booking">Book Now</a></li>
+    <li><a href="#staff">Our Team</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div class="theme-switcher">
+      <button class="theme-btn" id="theme-btn" aria-label="Switch Theme">
+        🎨 <span>Choose Style</span>
+      </button>
+      <div class="theme-dropdown" id="theme-dropdown"></div>
+    </div>
+    <button class="nav-book-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+      Book Appointment
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="hero-bg" role="img" aria-label="Luxury salon interior"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">✦ Bangalore's Premier Salon</div>
+    <h1>Where Beauty Meets <em>Artistry</em></h1>
+    <p>Experience luxury grooming, expert styling, and transformative beauty treatments tailored just for you. Walk in. Walk out radiant.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+        📅 Book Appointment
+      </button>
+      <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+        ✨ View Services
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-float-card">
+    <div class="hero-stat">
+      <div class="num count-up" data-target="2500" data-suffix="+">0+</div>
+      <div class="label">Happy Clients</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num count-up" data-target="9" data-suffix="">0</div>
+      <div class="label">Years Active</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num count-up" data-target="15" data-suffix="">0</div>
+      <div class="label">Expert Stylists</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num count-up" data-target="4.9" data-suffix="★">0★</div>
+      <div class="label">Avg Rating</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-indicator">
+    <span style="font-size:0.7rem;letter-spacing:2px">SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===================== AVAILABLE SLOTS ===================== -->
+<div class="slots-strip" id="slots" aria-label="Available time slots today">
+  <div class="slots-header">
+    <h3>🕐 Available Slots Today</h3>
+    <span class="slots-date"></span>
+  </div>
+  <div class="slots-grid" id="slots-grid"></div>
+</div>
+
+<!-- ===================== SERVICES ===================== -->
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">Our Premium <em>Services</em></h2>
+    <p class="section-sub">From classic cuts to complete makeovers — every service crafted with precision and passion.</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- Haircut -->
+    <div class="service-card reveal">
+      <div class="service-img">
+        <img src="images/gallery4.png" alt="Professional Haircut" loading="lazy" />
+        <div class="service-img-overlay"></div>
+        <div class="service-badge">⭐ POPULAR</div>
+      </div>
+      <div class="service-body">
+        <div class="service-icon">✂️</div>
+        <h3 class="service-name">Precision Haircut</h3>
+        <p class="service-desc">Expert cutting tailored to your face shape and style preference. Includes wash & blow-dry.</p>
+        <div class="service-meta">
+          <span class="service-price">₹499</span>
+          <span class="service-duration">⏱ 45 min</span>
+        </div>
+        <button class="btn-book" data-service="Precision Haircut">Book Now</button>
+      </div>
+    </div>
+
+    <!-- Facial -->
+    <div class="service-card reveal">
+      <div class="service-img">
+        <img src="images/gallery2.png" alt="Luxury Facial Treatment" loading="lazy" />
+        <div class="service-img-overlay"></div>
+        <div class="service-badge">🌿 GLOWING</div>
+      </div>
+      <div class="service-body">
+        <div class="service-icon">💆</div>
+        <h3 class="service-name">Luxury Facial</h3>
+        <p class="service-desc">Deep-cleansing, hydrating facial using premium Korean skincare products. Skin transformation guaranteed.</p>
+        <div class="service-meta">
+          <span class="service-price">₹799</span>
+          <span class="service-duration">⏱ 60 min</span>
+        </div>
+        <button class="btn-book" data-service="Luxury Facial">Book Now</button>
+      </div>
+    </div>
+
+    <!-- Hair Spa -->
+    <div class="service-card reveal">
+      <div class="service-img">
+        <img src="images/gallery1.png" alt="Hair Spa Treatment" loading="lazy" />
+        <div class="service-img-overlay"></div>
+        <div class="service-badge">✨ BESTSELLER</div>
+      </div>
+      <div class="service-body">
+        <div class="service-icon">💇</div>
+        <h3 class="service-name">Revive Hair Spa</h3>
+        <p class="service-desc">Nourishing spa treatment with keratin mask, steam therapy, and scalp massage. Restores shine & bounce.</p>
+        <div class="service-meta">
+          <span class="service-price">₹999</span>
+          <span class="service-duration">⏱ 75 min</span>
+        </div>
+        <button class="btn-book" data-service="Revive Hair Spa">Book Now</button>
+      </div>
+    </div>
+
+    <!-- Makeup -->
+    <div class="service-card reveal">
+      <div class="service-img">
+        <img src="images/gallery3.png" alt="Professional Makeup" loading="lazy" />
+        <div class="service-img-overlay"></div>
+        <div class="service-badge">💄 BRIDAL</div>
+      </div>
+      <div class="service-body">
+        <div class="service-icon">💄</div>
+        <h3 class="service-name">Glamour Makeup</h3>
+        <p class="service-desc">Full-face artistry for any occasion — parties, weddings, engagements. Using MAC & Huda Beauty products.</p>
+        <div class="service-meta">
+          <span class="service-price">₹1,499</span>
+          <span class="service-duration">⏱ 90 min</span>
+        </div>
+        <button class="btn-book" data-service="Glamour Makeup">Book Now</button>
+      </div>
+    </div>
+
+    <!-- Beard Grooming -->
+    <div class="service-card reveal">
+      <div class="service-img">
+        <img src="images/gallery4.png" alt="Beard Grooming" loading="lazy" style="object-position:top;" />
+        <div class="service-img-overlay"></div>
+        <div class="service-badge">🪒 FOR MEN</div>
+      </div>
+      <div class="service-body">
+        <div class="service-icon">🪒</div>
+        <h3 class="service-name">Beard Grooming</h3>
+        <p class="service-desc">Classic hot-towel shave, beard shaping, and conditioning oil treatment. The gentleman's essential.</p>
+        <div class="service-meta">
+          <span class="service-price">₹349</span>
+          <span class="service-duration">⏱ 30 min</span>
+        </div>
+        <button class="btn-book" data-service="Beard Grooming">Book Now</button>
+      </div>
+    </div>
+
+    <!-- Combo Package -->
+    <div class="service-card reveal" style="border: 2px solid var(--accent);">
+      <div class="service-img">
+        <img src="images/combo.png" alt="Glow & Go Combo Package" loading="lazy" />
+        <div class="service-img-overlay"></div>
+        <div class="service-badge" style="background:#fff; color:var(--accent);">💰 SAVE ₹400</div>
+      </div>
+      <div class="service-body">
+        <div class="service-icon">⭐</div>
+        <h3 class="service-name">Glow & Go Combo</h3>
+        <p class="service-desc">Facial + Hair Spa + Haircut — the ultimate pampering package. Perfect for a full day makeover.</p>
+        <div class="service-meta">
+          <span class="service-price">₹1,999</span>
+          <span class="service-duration">⏱ 3 hrs</span>
+        </div>
+        <button class="btn-book" data-service="Glow & Go Combo">Book Now</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== BOOKING ===================== -->
+<section class="booking" id="booking">
+  <div class="booking-container">
+    <div class="booking-info reveal-left">
+      <div class="section-tag">Easy Booking</div>
+      <h2>Reserve Your <em style="font-style:italic;color:var(--accent)">Perfect Look</em></h2>
+      <p>Book your appointment in under 60 seconds. Choose your service, pick a time, and we'll confirm instantly. No waiting. No hassle.</p>
+      <div class="booking-perks">
+        <div class="perk">
+          <span class="perk-icon">⚡</span>
+          <span class="perk-text"><strong>Instant Confirmation</strong><span>Get a confirmation details right away</span></span>
+        </div>
+        <div class="perk">
+          <span class="perk-icon">🔄</span>
+          <span class="perk-text"><strong>Easy Rescheduling</strong><span>Reschedule anytime, no penalties</span></span>
+        </div>
+        <div class="perk">
+          <span class="perk-icon">🎯</span>
+          <span class="perk-text"><strong>Expert Matching</strong><span>We match you with the right stylist</span></span>
+        </div>
+        <div class="perk">
+          <span class="perk-icon">🏷️</span>
+          <span class="perk-text"><strong>Best Price Guarantee</strong><span>No hidden fees, ever</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-form-card reveal-right">
+      <h3>✦ Book Your Appointment</h3>
+
+      <form id="booking-form" novalidate>
+        <div class="form-group">
+          <label for="book-service">Select Service</label>
+          <select id="book-service" name="service" required>
+            <option value="">— Choose a Service —</option>
+            <option value="Precision Haircut">✂ Precision Haircut — ₹499</option>
+            <option value="Luxury Facial">💆 Luxury Facial — ₹799</option>
+            <option value="Revive Hair Spa">💇 Revive Hair Spa — ₹999</option>
+            <option value="Glamour Makeup">💄 Glamour Makeup — ₹1,499</option>
+            <option value="Beard Grooming">🪒 Beard Grooming — ₹349</option>
+            <option value="Glow & Go Combo">⭐ Glow & Go Combo — ₹1,999</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="book-date">Preferred Date</label>
+            <input type="date" id="book-date" name="date" required />
+          </div>
+          <div class="form-group">
+            <label for="book-time">Time Slot</label>
+            <select id="book-time" name="time" required>
+              <option value="">— Pick a time —</option>
+              <option value="9:00 AM">9:00 AM</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="11:00 AM">11:00 AM</option>
+              <option value="12:00 PM">12:00 PM</option>
+              <option value="1:00 PM">1:00 PM</option>
+              <option value="2:00 PM">2:00 PM</option>
+              <option value="3:00 PM">3:00 PM</option>
+              <option value="4:00 PM">4:00 PM</option>
+              <option value="5:00 PM">5:00 PM</option>
+              <option value="6:00 PM">6:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="book-name">Your Name</label>
+            <input type="text" id="book-name" name="name" placeholder="Priya Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="book-phone">Phone Number</label>
+            <input type="tel" id="book-phone" name="phone" placeholder="+91 98765 43210" required />
+          </div>
+        </div>
+
+        <button class="btn-submit" type="submit">Confirm Appointment ✨</button>
+      </form>
+
+      <div id="booking-success" class="booking-success">
+        <div class="success-icon">🎉</div>
+        <h3>Booking Confirmed!</h3>
+        <p>Your appointment has been booked successfully. We look forward to seeing you!</p>
+        <div class="confirmation-box"></div>
+        <button id="reset-booking" class="btn-submit" style="margin-top:0">Book Another →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STAFF ===================== -->
+<section class="staff" id="staff">
+  <div class="section-header reveal">
+    <div class="section-tag">Meet The Team</div>
+    <h2 class="section-title">Our Expert <em>Stylists</em></h2>
+    <p class="section-sub">Passionate professionals dedicated to making you look and feel your absolute best.</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="staff-grid">
+
+    <div class="staff-card reveal">
+      <div class="staff-img-wrap">
+        <img src="images/stylist1.png" alt="Priya Mehta — Senior Hair Stylist" loading="lazy" />
+        <div class="staff-overlay"></div>
+        <div class="staff-socials">
+          <div class="social-icon" title="Instagram">📸</div>
+          <div class="social-icon" title="WhatsApp">💬</div>
+        </div>
+      </div>
+      <div class="staff-body">
+        <h3 class="staff-name">Priya Mehta</h3>
+        <div class="staff-specialty">Senior Hair Stylist &amp; Colorist</div>
+        <div class="staff-exp">🏆 8 Years Experience · VLCC Certified</div>
+        <div class="staff-stars">★★★★★</div>
+      </div>
+    </div>
+
+    <div class="staff-card reveal">
+      <div class="staff-img-wrap">
+        <img src="images/stylist2.png" alt="Arjun Kapoor — Master Barber" loading="lazy" />
+        <div class="staff-overlay"></div>
+        <div class="staff-socials">
+          <div class="social-icon" title="Instagram">📸</div>
+          <div class="social-icon" title="WhatsApp">💬</div>
+        </div>
+      </div>
+      <div class="staff-body">
+        <h3 class="staff-name">Arjun Kapoor</h3>
+        <div class="staff-specialty">Master Barber &amp; Grooming Expert</div>
+        <div class="staff-exp">🏆 11 Years Experience · UK Certified</div>
+        <div class="staff-stars">★★★★★</div>
+      </div>
+    </div>
+
+    <div class="staff-card reveal">
+      <div class="staff-img-wrap">
+        <img src="images/stylist3.png" alt="Anika Singh — Makeup Artist" loading="lazy" />
+        <div class="staff-overlay"></div>
+        <div class="staff-socials">
+          <div class="social-icon" title="Instagram">📸</div>
+          <div class="social-icon" title="WhatsApp">💬</div>
+        </div>
+      </div>
+      <div class="staff-body">
+        <h3 class="staff-name">Anika Singh</h3>
+        <div class="staff-specialty">Bridal Makeup Artist &amp; Skin Expert</div>
+        <div class="staff-exp">🏆 6 Years Experience · Lakme Grad</div>
+        <div class="staff-stars">★★★★★</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section class="gallery" id="gallery">
+  <div class="section-header reveal">
+    <div class="section-tag">Our Work</div>
+    <h2 class="section-title">Glamora <em>Gallery</em></h2>
+    <p class="section-sub">A glimpse of the transformations we create every day. Tap any image to view full size.</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <img src="images/gallery1.png" alt="Balayage Hair Coloring" loading="lazy" />
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="images/gallery2.png" alt="Luxury Facial Treatment" loading="lazy" />
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="images/gallery3.png" alt="Bridal Makeup" loading="lazy" />
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="images/gallery4.png" alt="Premium Haircut" loading="lazy" />
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+  </div>
+
+  <!-- Before / After -->
+  <div class="before-after-section reveal">
+    <h3>✨ Before &amp; After Transformations</h3>
+    <div class="before-after-container">
+      <div class="ba-before"></div>
+      <div class="ba-after"></div>
+      <div class="ba-slider">
+        <div class="ba-handle">⟺</div>
+      </div>
+      <div class="ba-labels">
+        <span class="ba-label">BEFORE</span>
+        <span class="ba-label">AFTER</span>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.85rem;margin-top:12px;">← Drag the slider to reveal the transformation →</p>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="testimonials" id="testimonials">
+  <div class="section-header reveal">
+    <div class="section-tag">Client Love</div>
+    <h2 class="section-title">What Our Clients <em>Say</em></h2>
+    <p class="section-sub">Real stories from real people who trust Glamora with their beauty.</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="testimonials-track">
+
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <p class="review-text">Priya completely transformed my look! The balayage came out exactly how I wanted. I get compliments everywhere I go now. Best salon in Bangalore, hands down!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">S</div>
+        <div>
+          <div class="reviewer-name">Sneha Reddy</div>
+          <div class="reviewer-sub">Marketing Executive, Bangalore</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <p class="review-text">The bridal makeup Anika did for my wedding was nothing short of art. I looked like I stepped straight out of a magazine. Every guest kept asking me who my artist was!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">A</div>
+        <div>
+          <div class="reviewer-name">Ananya Sharma</div>
+          <div class="reviewer-sub">Bride — December 2025</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <p class="review-text">Finally found a barber who understands what a proper gentleman's haircut should look like. Arjun is an absolute legend. Clean fade, sharp lines, and a perfect beard.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">R</div>
+        <div>
+          <div class="reviewer-name">Rahul Nair</div>
+          <div class="reviewer-sub">Software Engineer, Whitefield</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <p class="review-text">The hair spa literally saved my damaged hair. After years of heat styling, the treatment brought back the bounce and shine I thought I'd lost forever. Worth every rupee!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">M</div>
+        <div>
+          <div class="reviewer-name">Meera Pillai</div>
+          <div class="reviewer-sub">Teacher, Koramangala</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <p class="review-text">Booked online in 2 minutes, walked in on time, walked out gorgeous. The facial was so relaxing I almost fell asleep! The ambiance is so premium and luxurious.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">K</div>
+        <div>
+          <div class="reviewer-name">Kavitha D.</div>
+          <div class="reviewer-sub">Business Owner, Indiranagar</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <p class="review-text">I've been coming to Glamora for 3 years and will never go anywhere else. The team knows my preferences, the quality is always consistent, and the vibe is amazing.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">P</div>
+        <div>
+          <div class="reviewer-name">Pooja Malhotra</div>
+          <div class="reviewer-sub">Loyal Client since 2022</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== LOCATION ===================== -->
+<section class="location" id="location">
+  <div class="section-header reveal">
+    <div class="section-tag">Find Us</div>
+    <h2 class="section-title">Visit Our <em>Salon</em></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="location-container">
+    <div class="location-info reveal-left">
+      <h2>Come Visit <em style="font-style:italic;color:var(--accent)">Glamora</em></h2>
+
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div class="contact-text">
+          <strong>Address</strong>
+          <span>No. 42, 5th Cross, MG Road<br>Koramangala, Bangalore — 560034<br>Karnataka, India</span>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">⏰</span>
+        <div class="contact-text">
+          <strong>Working Hours</strong>
+          <span>Monday – Saturday: 9:00 AM – 8:00 PM<br>Sunday: 10:00 AM – 6:00 PM<br>Closed on national holidays</span>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <div class="contact-text">
+          <strong>Phone &amp; WhatsApp</strong>
+          <span>+91 98765 43210<br>+91 80 4567 8901</span>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">✉️</span>
+        <div class="contact-text">
+          <strong>Email</strong>
+          <span>hello@glamorasalon.in</span>
+        </div>
+      </div>
+
+      <a href="https://maps.google.com?q=Koramangala+Bangalore" target="_blank" rel="noopener" class="maps-btn">
+        🗺 Open in Google Maps
+      </a>
+    </div>
+
+    <div class="map-embed reveal-right">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.601538024!2d77.62502!3d12.927541!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae15c8c6282d55%3A0x7b44d88a4caf9b91!2sKoramangala%2C%20Bengaluru%2C%20Karnataka%20560034!5e0!3m2!1sen!2sin!4v1713300000000&libraries=maps"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Glamora Salon Location"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo-text">✦ Glamora</span>
+      <p>Your sanctuary of beauty and self-care. Where every visit is an experience crafted just for you. Premium salon services since 2015.</p>
+      <div class="footer-socials">
+        <div class="fsocial" title="Instagram">📸</div>
+        <div class="fsocial" title="Facebook">📘</div>
+        <div class="fsocial" title="YouTube">▶️</div>
+        <div class="fsocial" title="WhatsApp">💬</div>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Precision Haircut</a></li>
+        <li><a href="#services">Luxury Facial</a></li>
+        <li><a href="#services">Revive Hair Spa</a></li>
+        <li><a href="#services">Glamour Makeup</a></li>
+        <li><a href="#services">Beard Grooming</a></li>
+        <li><a href="#services">Bridal Packages</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#booking">Book Appointment</a></li>
+        <li><a href="#staff">Our Team</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#location">Location</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919876543210">📞 +91 98765 43210</a></li>
+        <li><a href="mailto:hello@glamorasalon.in">✉️ hello@glamorasalon.in</a></li>
+        <li><a href="https://wa.me/919876543210" target="_blank" rel="noopener">💬 WhatsApp Us</a></li>
+        <li style="color:var(--text-muted);font-size:0.85rem;margin-top:8px;">No. 42, 5th Cross, MG Road<br>Koramangala, Bangalore</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Glamora Salon &amp; Beauty Studio. All rights reserved.</p>
+    <p>Made with ❤️ in Bangalore · <a href="#home">Privacy Policy</a></p>
+  </div>
+</footer>
+
+<!-- ===================== CHATBOT ===================== -->
+<button class="chat-toggle" id="chat-toggle" aria-label="Open Chat Assistant">💬</button>
+
+<div class="chatbot-window" id="chatbot-window" role="dialog" aria-label="Glamora Chat Assistant">
+  <div class="chat-header">
+    <div class="chat-avatar">✦</div>
+    <div class="chat-meta">
+      <strong>Glamora Assistant</strong>
+      <span>Typically replies instantly</span>
+    </div>
+    <div class="online-dot"></div>
+    <button class="chat-close-btn" id="chat-close" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+</div>
+
+<!-- ===================== WHATSAPP BUTTON ===================== -->
+<a href="https://wa.me/919876543210?text=Hi+Glamora!+I'd+like+to+book+an+appointment." target="_blank" rel="noopener" class="whatsapp-btn" id="whatsapp-btn" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.83.74 5.49 2.04 7.79L.5 31.5l7.91-2.07C10.6 30.77 13.24 31.5 16 31.5 24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm0 28.6c-2.58 0-5-.68-7.1-1.87l-.51-.3-5.29 1.39 1.41-5.16-.33-.53A12.52 12.52 0 013.36 16C3.36 9.06 9.06 3.36 16 3.36S28.64 9.06 28.64 16 22.94 29.1 16 29.1zm6.85-9.4c-.37-.19-2.2-1.09-2.54-1.21-.34-.13-.59-.19-.84.19-.25.37-.97 1.21-1.19 1.46s-.44.28-.81.09c-.37-.19-1.56-.57-2.97-1.83a11.09 11.09 0 01-2.06-2.55c-.21-.37-.02-.57.16-.76.17-.17.37-.44.56-.66s.25-.37.37-.62c.13-.25.06-.47-.03-.66-.09-.19-.84-2.03-1.16-2.78-.3-.72-.62-.62-.84-.63-.22-.01-.47-.02-.72-.02s-.66.09-.1.9c-.34.34-.56.81-.56 1.365 0 .55.09 1.1.25 1.62.62 2.1 2.2 3.84 2.47 4.1.25.25 3.5 5.42 8.7 7.4 1.27.44 2.27.7 3.04.9 1.28.33 2.44.28 3.36.17.97-.12 2.98-1.22 3.4-2.4.41-1.19.41-2.2.29-2.41-.13-.22-.4-.34-.77-.53z"/>
+  </svg>
+  <span class="whatsapp-label">WhatsApp Us</span>
+</a>
+
+<!-- ===================== GALLERY LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image Lightbox">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">✕</button>
+  <img id="lightbox-img" src="" alt="Gallery Image" />
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
